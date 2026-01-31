@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Puskesmas</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%234CAF50' stroke-width='2'%3E%3Cpath d='M22 12h-4l-3 9L9 3l-3 9H2'/%3E%3C/svg%3E" alt="Logo">
+                    <h1>Sistem Informasi Puskesmas</h1>
+                    <p>Silakan login untuk melanjutkan</p>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+                <div class="login-info">
+                    <h3>Demo Account:</h3>
+                    <p><strong>Petugas Pendaftaran:</strong> pendaftaran / 123456</p>
+                    <p><strong>Dokter:</strong> dokter / 123456</p>
+                    <p><strong>Petugas Pelaporan:</strong> pelaporan / 123456</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Petugas Pendaftaran -->
+    <div id="pendaftaranPage" class="page">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M22 12h-4l-3 9L9 3l-3 9H2'/%3E%3C/svg%3E" alt="Logo">
+                <span>SIM Puskesmas - Pendaftaran</span>
+            </div>
+            <div class="navbar-user">
+                <span id="userNamePendaftaran"></span>
+                <button onclick="logout()" class="btn btn-logout">Logout</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Dashboard Pendaftaran Pasien</h2>
+                <button onclick="showModal('modalPendaftaran')" class="btn btn-primary">
+                    <span>+</span> Pendaftaran Baru
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalPasienHariIni">0</h3>
+                        <p>Pasien Hari Ini</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <polyline points="17 11 19 13 23 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalPasienAktif">0</h3>
+                        <p>Total Pasien Aktif</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-orange">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pasienMenunggu">0</h3>
+                        <p>Menunggu Poli</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Daftar Pasien Terdaftar</h3>
+                    <input type="text" id="searchPasien" placeholder="Cari pasien..." class="search-input">
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>No. RM</th>
+                                <th>Nama Pasien</th>
+                                <th>Tanggal Lahir</th>
+                                <th>Jenis Kelamin</th>
+                                <th>No. Telepon</th>
+                                <th>Poli Tujuan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablePasien">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Dokter -->
+    <div id="dokterPage" class="page">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M22 12h-4l-3 9L9 3l-3 9H2'/%3E%3C/svg%3E" alt="Logo">
+                <span>SIM Puskesmas - Poli</span>
+            </div>
+            <div class="navbar-user">
+                <span id="userNameDokter"></span>
+                <button onclick="logout()" class="btn btn-logout">Logout</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Dashboard Pelayanan Poli</h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-purple">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="antrian">0</h3>
+                        <p>Pasien Antrian</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="selesaiDilayani">0</h3>
+                        <p>Selesai Dilayani</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalPelayananHariIni">0</h3>
+                        <p>Total Hari Ini</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Daftar Pasien Poli</h3>
+                    <input type="text" id="searchPasienPoli" placeholder="Cari pasien..." class="search-input">
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>No. Antrian</th>
+                                <th>No. RM</th>
+                                <th>Nama Pasien</th>
+                                <th>Umur</th>
+                                <th>Keluhan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablePasienPoli">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Pelaporan -->
+    <div id="pelaporanPage" class="page">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M22 12h-4l-3 9L9 3l-3 9H2'/%3E%3C/svg%3E" alt="Logo">
+                <span>SIM Puskesmas - Pelaporan</span>
+            </div>
+            <div class="navbar-user">
+                <span id="userNamePelaporan"></span>
+                <button onclick="logout()" class="btn btn-logout">Logout</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Dashboard Pelaporan</h2>
+                <button onclick="exportLaporan()" class="btn btn-success">
+                    <span>📊</span> Export Laporan
+                </button>
+            </div>
+
+            <div class="filter-card">
+                <h3>Filter Laporan</h3>
+                <div class="filter-grid">
+                    <div class="form-group">
+                        <label>Periode</label>
+                        <select id="filterPeriode" onchange="filterLaporan()">
+                            <option value="hari_ini">Hari Ini</option>
+                            <option value="minggu_ini">Minggu Ini</option>
+                            <option value="bulan_ini">Bulan Ini</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Poli</label>
+                        <select id="filterPoli" onchange="filterLaporan()">
+                            <option value="">Semua Poli</option>
+                            <option value="Poli Umum">Poli Umum</option>
+                            <option value="Poli Gigi">Poli Gigi</option>
+                            <option value="Poli KIA">Poli KIA</option>
+                            <option value="Poli TB">Poli TB</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Mulai</label>
+                        <input type="date" id="filterTanggalMulai" onchange="filterLaporan()">
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Akhir</label>
+                        <input type="date" id="filterTanggalAkhir" onchange="filterLaporan()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalKunjungan">0</h3>
+                        <p>Total Kunjungan</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <polyline points="17 11 19 13 23 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pasienBaru">0</h3>
+                        <p>Pasien Baru</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-orange">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pasienLama">0</h3>
+                        <p>Pasien Lama</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-purple">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="rataKunjungan">0</h3>
+                        <p>Rata-rata/Hari</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Laporan Detail Kunjungan</h3>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>No. RM</th>
+                                <th>Nama Pasien</th>
+                                <th>Poli</th>
+                                <th>Diagnosa</th>
+                                <th>Tindakan</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableLaporan">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pendaftaran Pasien -->
+    <div id="modalPendaftaran" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pendaftaran Pasien Baru</h2>
+                <span class="close" onclick="closeModal('modalPendaftaran')">&times;</span>
+            </div>
+            <form id="formPendaftaran">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>No. Rekam Medis</label>
+                        <input type="text" id="noRM" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Pendaftaran</label>
+                        <input type="date" id="tanggalDaftar" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Lengkap *</label>
+                        <input type="text" id="namaLengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label>NIK *</label>
+                        <input type="text" id="nik" maxlength="16" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Lahir *</label>
+                        <input type="date" id="tanggalLahir" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Jenis Kelamin *</label>
+                        <select id="jenisKelamin" required>
+                            <option value="">Pilih</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Alamat *</label>
+                        <textarea id="alamat" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>No. Telepon *</label>
+                        <input type="tel" id="noTelepon" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Poli Tujuan *</label>
+                        <select id="poliTujuan" required>
+                            <option value="">Pilih Poli</option>
+                            <option value="Poli Umum">Poli Umum</option>
+                            <option value="Poli Gigi">Poli Gigi</option>
+                            <option value="Poli KIA">Poli KIA</option>
+                            <option value="Poli TB">Poli TB</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Keluhan</label>
+                        <textarea id="keluhan" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modalPendaftaran')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Daftarkan Pasien</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Pelayanan Pasien -->
+    <div id="modalPelayanan" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Form Pelayanan Pasien</h2>
+                <span class="close" onclick="closeModal('modalPelayanan')">&times;</span>
+            </div>
+            <form id="formPelayanan">
+                <input type="hidden" id="pelayananPasienId">
+                <div class="patient-info-box">
+                    <h3>Informasi Pasien</h3>
+                    <div class="info-grid">
+                        <div><strong>No. RM:</strong> <span id="infNoRM"></span></div>
+                        <div><strong>Nama:</strong> <span id="infNama"></span></div>
+                        <div><strong>Umur:</strong> <span id="infUmur"></span></div>
+                        <div><strong>Jenis Kelamin:</strong> <span id="infJK"></span></div>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Anamnesa *</label>
+                        <textarea id="anamnesa" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Tekanan Darah</label>
+                        <input type="text" id="tekananDarah" placeholder="120/80">
+                    </div>
+                    <div class="form-group">
+                        <label>Suhu (°C)</label>
+                        <input type="number" id="suhu" step="0.1" placeholder="36.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Nadi (x/menit)</label>
+                        <input type="number" id="nadi" placeholder="80">
+                    </div>
+                    <div class="form-group">
+                        <label>Berat Badan (kg)</label>
+                        <input type="number" id="beratBadan" step="0.1" placeholder="60">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Diagnosa *</label>
+                        <textarea id="diagnosa" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Tindakan/Terapi *</label>
+                        <textarea id="tindakan" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Catatan</label>
+                        <textarea id="catatan" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modalPelayanan')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Pelayanan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detail Pasien -->
+    <div id="modalDetail" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Detail Pasien</h2>
+                <span class="close" onclick="closeModal('modalDetail')">&times;</span>
+            </div>
+            <div id="detailPasienContent">
+                <!-- Content will be filled by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
